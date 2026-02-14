@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>farmer River Crossing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Raleway:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icon.png') }}">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Background -->
+        <div class="background-layer"></div>
+
+        <!-- UI Overlay -->
+        <div class="ui-layer">
+            <h1 class="game-title">River Crossing Puzzle</h1>
+            <div class="controls">
+                <button id="sail-btn" class="glass-btn" disabled>SAIL</button>
+                <button id="help-btn" class="glass-btn">HELP</button>
+                <button id="reset-btn" class="glass-btn">RESET</button>
+            </div>
+            <div id="message-box" class="glass-panel hidden">
+                <p id="game-message"></p>
+                <button id="close-msg" class="glass-btn-small">OK</button>
+            </div>
+        </div>
+
+        <!-- Game World -->
+        <div class="scene">
+            <div id="west-bank" class="bank" data-side="west">
+                <!-- Items West -->
+            </div>
+
+            <div class="river">
+                <div id="boat" class="boat" data-location="east">
+                    <!-- Items in Boat -->
+                    <div class="boat-slots"></div>
+                </div>
+            </div>
+
+            <div id="east-bank" class="bank" data-side="east">
+                <!-- Items East -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates for items -->
+    <template id="item-template">
+        <div class="game-item" draggable="false">
+            <img src="" alt="Item">
+            <div class="selection-ring"></div>
+        </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
